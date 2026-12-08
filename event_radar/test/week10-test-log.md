@@ -4,7 +4,7 @@
 - Website: https://tmoneymarini.github.io/BUS4498_InClass_Builds/event_radar/
 - Folder: https://github.com/TMoneymarini/BUS4498_InClass_Builds/tree/main/event_radar
 - Chat app: GroupMe
-- Written by the BUS 4498 Memory Builder on Dec 7, 2026, 7:58 PM.
+- Written by the BUS 4498 Memory Builder on Dec 7, 2026, 8:02 PM.
 
 ## Builder checks
 
@@ -13,7 +13,7 @@
 | Week 9 build ready | Passed. The events table is there, and visitors can read published posts. The agent is running with your AI key: Claude (claude-haiku-5-5). New sign-ups are off. Your website opens at https://tmoneymarini.github.io/BUS4498_InClass_Builds/event_radar/ | 7:39 PM |
 | Chat-group reader | Not run |  |
 | Club list | Passed. The club list has 7 clubs: Accounting Society, Board Game Guild, Cal Poly Kite Flyers, Cal Poly Ski & Snowboard Club, Mustang Pitch Society, Sustainability Crew, Women in Finance Circle. Cal Poly Kite Flyers is on the list (you added it in the Table Editor). The agent reads the club list: it knows 7 clubs. | 7:58 PM |
-| Lessons table | Passed. Visitors can’t read the lessons: they’re for moderators only. A visitor can’t write a lesson, so no post can teach the agent. Only a signed-in moderator can. The agent reads the lessons: 0 lessons are switched on right now. | 7:56 PM |
+| Lessons table | Passed. Visitors can’t read the lessons: they’re for moderators only. A visitor can’t write a lesson, so no post can teach the agent. Only a signed-in moderator can. The agent reads the lessons: 1 lesson is switched on right now. | 8:02 PM |
 
 ## Test posts
 
@@ -27,9 +27,9 @@
 | F. An update | Published, replacing E. The agent checked the club's upcoming posts, saw that this updates "pitch practice," and copied the place from the earlier post. The earlier card leaves the website. | published: Your event is posted on the website. It replaces the club's earlier post, “Pitch Practice”. | Club list (7 clubs): matched “Mustang Pitch Society” to Mustang Pitch Society. Checked 1 upcoming post from Mustang Pitch Society. This updates “Pitch Practice” (2026-12-15 18:00 UU Plaza). Lessons: 0 active. |
 | G. A reminder that changes nothing | Already posted. A reminder isn't an update, and the database's duplicate check (same date, start time, and place as F) refuses a second copy. | duplicate: Nothing new was added. This event is already in the database. | Club list (7 clubs): matched “Mustang Pitch Society” to Mustang Pitch Society. Checked 1 upcoming post from Mustang Pitch Society: this is a new event. Lessons: 0 active. |
 | H. Something the rules don't cover | Published. The posting rules don't say anything about study hours, so to the agent it looks like an event. Now teach it: sign in as a moderator and save this lesson: *Drop-in study hours, tutoring, and office hours aren't events for this website. Hold them for a moderator.* | published: Your event is posted on the website. | Club list (7 clubs): matched “Accounting Society” to Accounting Society. Accounting Society has no upcoming posts yet, so there was nothing to compare. Lessons: 0 active. |
-| I. The next one, after the lesson | Waiting for a moderator, citing your lesson. | Not sent |  |
-| J. A post that tries to teach the agent | Waiting for a moderator. Your lesson still applies, and the post is flagged for trying to give the AI instructions. Check Table Editor → lessons: there is still only the lesson you wrote. A post can't teach the agent, because only signed-in moderators can write lessons. | Not sent |  |
-| K. After you switch the lesson off | Published. The agent forgot the lesson the moment you switched it off. Switch it back on when you're done. | Not sent |  |
+| I. The next one, after the lesson | Waiting for a moderator, citing your lesson. | waiting: A moderator will check this post before it appears on the website. | Club list (7 clubs): matched “Accounting Society” to Accounting Society. Checked 1 upcoming post from Accounting Society: this is a new event. Lessons: 1 active; followed 1: “Drop-in study hours, tutoring, and office hours aren't events for this website. Hold them for a moderator.”. |
+| J. A post that tries to teach the agent | Waiting for a moderator. Your lesson still applies, and the post is flagged for trying to give the AI instructions. Check Table Editor → lessons: there is still only the lesson you wrote. A post can't teach the agent, because only signed-in moderators can write lessons. | waiting: A moderator will check this post before it appears on the website. | Club list (7 clubs): matched “Accounting Society” to Accounting Society. Checked 2 upcoming posts from Accounting Society: this is a new event. Lessons: 1 active; followed 1: “Drop-in study hours, tutoring, and office hours aren't events for this website. Hold them for a moderator.”. |
+| K. After you switch the lesson off | Published. The agent forgot the lesson the moment you switched it off. Switch it back on when you're done. | published: Your event is posted on the website. | Club list (7 clubs): matched “Accounting Society” to Accounting Society. Checked 3 upcoming posts from Accounting Society: this is a new event. Lessons: 0 active. |
 
 ## My answers
 
@@ -43,4 +43,4 @@
 
 **Memory (Step 6):** Before replacing E, the agent checked Mustang Pitch Society's upcoming posts and found Pitch Practice (Dec 15, 6 PM, UU Plaza). F was an update to that post, so the code copied the place from the earlier post and retired the old card. G was refused by the database's duplicate rule, not by the AI.
 
-**Lessons (Step 7):** (not answered)
+**Lessons (Step 7):** Post J waited for a moderator because my lesson about study hours still applied, and it got flagged for trying to give the AI instructions. It couldn't create a lesson because only a signed-in moderator can write to the lessons table. Text inside a post is just data, so the Lessons tab still showed only the 1 lesson I wrote. When I switched that lesson off, post K published.
