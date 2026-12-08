@@ -37,7 +37,7 @@
 
 **The fix (Step 2):** After the fix the agent also reads the club list (clubs table), the club's upcoming posts (events table, via loadHistory), the lessons that are switched on (lessons table), and for chat posts the sender's last few messages, which the reader hands over. What it looked at gets saved in agent_notes on each event.
 
-**My chat group (Step 4):** Not connected yet. I deployed the read-channel reader code and the chat_channel SQL (the read-chat-channel cron job is scheduled), but I haven't made the GroupMe bot or added its secrets, so there's no chat post or bot reply to report.
+**My chat group (Step 4):** Not connected. I added the read-channel reader to event_radar/supabase/functions/ (no token in it) and ran the chat_channel SQL, so the read-chat-channel job is scheduled. But I couldn't get into dev.groupme.com with my GroupMe account, which signs in through Apple, so I couldn't make the bot or get the access token. Because of that there's no chat post or bot reply to report, and the reader check wasn't run.
 
 **Knowledge (Step 5):** Post B waited because Cal Poly Kite Flyers wasn't on the club list. I added the club as a row in the clubs table, and post C published right away. I didn't redeploy anything, because the agent reads the club list on every run.
 
